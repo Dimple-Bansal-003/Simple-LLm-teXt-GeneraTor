@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        Simple LLm aPP
+    </title>
+    <body>
+        <h1>
+            Simple LLm teXt GeneraTor
+        </h1>
+        <textarea id ="prompt" rows = "5" cols=""60 placeholder="Type here">
+
+        </textarea>
+    </br>
+    <button onclick="generateT()">Generate</button>
+    <h3>
+        Output :
+
+    </h3>
+    <p id = "Output"> </p>
+    <script>
+        async function generateT() {
+            const prompt = document.getElementById("prompt").value;
+            if(!prompt){
+                alert("please enter a prompt");
+                return;
+            }
+
+            const outputele = document.getElementById("Output");
+            outputele.textContent = "Generating ...";
+            
+            const response = await fetch("/generate",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({prompt}),}
+            );
+            if(response.ok){
+                const data = await response.json();
+                outputele.textContent = data.text;
+
+            }
+            else{
+                const err = await response.json();
+                outputele.textContent = "Error"+(errorData.error || "Unknown error");
+            }
+
+        }
+    </script>
+    </body>
+</head>
